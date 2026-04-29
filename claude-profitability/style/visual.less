@@ -1,0 +1,193 @@
+// AdventureWorks-style Profitability Matrix — ported from Claude Design
+// styles.css matrix-table block plus surrounding card styles.
+
+@bg-0:            #F6F7FB;
+@surface:         #FFFFFF;
+@surface-2:       #F8F9FC;
+@hairline:        #ECEEF3;
+@hairline-strong: #D7DBE4;
+
+@ink-1: #0E1525;
+@ink-3: #5E6677;
+@ink-4: #8A91A1;
+@ink-5: #B5BAC6;
+
+@r-md: 14px;
+
+.matrix-host {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    font-family: 'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 13px;
+    color: @ink-1;
+    -webkit-font-smoothing: antialiased;
+    letter-spacing: -0.005em;
+    background: transparent;
+    padding: 6px;
+    box-sizing: border-box;
+}
+
+.matrix-empty {
+    color: @ink-4;
+    font-size: 12px;
+    text-align: center;
+    padding: 24px 16px;
+}
+
+.matrix-card {
+    width: 100%;
+    height: 100%;
+    background: @surface;
+    border: 1px solid @hairline;
+    border-radius: @r-md;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-sizing: border-box;
+    transition: border-color .15s ease, box-shadow .15s ease;
+
+    &:hover {
+        border-color: @hairline-strong;
+        box-shadow:
+            0 1px 3px rgba(15,23,42,.04),
+            0 4px 12px rgba(15,23,42,.04);
+    }
+}
+
+.matrix-head {
+    padding: 14px 16px 10px;
+    flex-shrink: 0;
+}
+
+.matrix-title {
+    font-size: 13px;
+    font-weight: 600;
+    margin: 0;
+    letter-spacing: -0.005em;
+    color: @ink-1;
+}
+
+.matrix-sub {
+    font-size: 11px;
+    color: @ink-4;
+    margin: 2px 0 0;
+}
+
+.matrix-scroll {
+    flex: 1;
+    min-height: 0;
+    overflow: auto;
+    padding: 0 16px 14px;
+
+    &::-webkit-scrollbar { width: 8px; height: 8px; }
+    &::-webkit-scrollbar-track { background: transparent; }
+    &::-webkit-scrollbar-thumb {
+        background: @hairline-strong;
+        border-radius: 4px;
+        border: 2px solid @surface;
+    }
+    &::-webkit-scrollbar-thumb:hover { background: @ink-5; }
+}
+
+.matrix-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+
+    th, td {
+        padding: 7px 10px;
+        font-size: 11.5px;
+        font-variant-numeric: tabular-nums;
+    }
+
+    thead {
+        position: sticky;
+        top: 0;
+        background: @surface;
+        z-index: 1;
+    }
+
+    th {
+        font-size: 10px;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: @ink-4;
+        font-weight: 600;
+        text-align: right;
+        border-bottom: 1px solid @hairline;
+        padding-bottom: 8px;
+        white-space: nowrap;
+
+        &:first-child {
+            text-align: left;
+        }
+    }
+
+    tbody {
+        td:first-child {
+            font-weight: 600;
+            color: @ink-1;
+            font-size: 12px;
+        }
+
+        tr {
+            border-bottom: 1px solid @hairline;
+        }
+
+        tr:hover td {
+            background: @surface-2;
+        }
+    }
+}
+
+.matrix-row-name {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 180px;
+}
+
+.matrix-cell {
+    font-weight: 600;
+    text-align: right;
+    position: relative;
+    color: @ink-1;
+
+    .heat {
+        display: inline-block;
+        padding: 3px 8px;
+        border-radius: 5px;
+        min-width: 56px;
+        text-align: center;
+        transition: background .25s ease, color .25s ease;
+    }
+}
+
+.matrix-avg .heat {
+    background: transparent !important;
+}
+
+.matrix-clickable {
+    cursor: pointer;
+    transition: opacity .15s ease, background-color .15s ease;
+}
+
+.matrix-table {
+    th.matrix-clickable.selected {
+        color: #6366F1;
+    }
+
+    td.matrix-row-name.selected {
+        color: #6366F1;
+    }
+
+    td.dimmed,
+    th.dimmed {
+        opacity: 0.32;
+    }
+
+    td.matrix-cell.dimmed .heat {
+        opacity: 0.55;
+    }
+}

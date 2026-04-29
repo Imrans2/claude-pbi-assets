@@ -1,0 +1,91 @@
+{
+    "dataRoles": [
+        {
+            "displayName": "Rep",
+            "name": "rep",
+            "kind": "Grouping",
+            "description": "The salesperson dim column. Drives the row label, avatar initials and avatar colour."
+        },
+        {
+            "displayName": "Territory",
+            "name": "territory",
+            "kind": "Grouping",
+            "description": "Optional second-line text under the rep name (e.g. Region or Territory)."
+        },
+        {
+            "displayName": "Sales",
+            "name": "sales",
+            "kind": "Measure",
+            "description": "Gross sales measure. Default sort column."
+        },
+        {
+            "displayName": "Margin",
+            "name": "margin",
+            "kind": "Measure",
+            "description": "Margin measure (typically a %)."
+        },
+        {
+            "displayName": "Target %",
+            "name": "target",
+            "kind": "Measure",
+            "description": "Target attainment as a percentage. Drives the progress bar — green ≥100%, indigo 85-99%, amber <85%."
+        },
+        {
+            "displayName": "Trend %",
+            "name": "trend",
+            "kind": "Measure",
+            "description": "Period-over-period growth as a percentage. Green if positive, red if negative."
+        }
+    ],
+    "objects": {
+        "card": {
+            "displayName": "Card",
+            "properties": {
+                "title": {
+                    "displayName": "Title",
+                    "type": { "text": true }
+                },
+                "subtitle": {
+                    "displayName": "Subtitle",
+                    "type": { "text": true }
+                },
+                "showSubtitle": {
+                    "displayName": "Show subtitle",
+                    "type": { "bool": true }
+                }
+            }
+        }
+    },
+    "dataViewMappings": [
+        {
+            "conditions": [
+                {
+                    "rep":       { "max": 1 },
+                    "territory": { "max": 1 },
+                    "sales":     { "max": 1 },
+                    "margin":    { "max": 1 },
+                    "target":    { "max": 1 },
+                    "trend":     { "max": 1 }
+                }
+            ],
+            "table": {
+                "rows": {
+                    "select": [
+                        { "for": { "in": "rep" } },
+                        { "for": { "in": "territory" } },
+                        { "bind": { "to": "sales" } },
+                        { "bind": { "to": "margin" } },
+                        { "bind": { "to": "target" } },
+                        { "bind": { "to": "trend" } }
+                    ],
+                    "dataReductionAlgorithm": {
+                        "top": { "count": 1000 }
+                    }
+                }
+            }
+        }
+    ],
+    "privileges": [],
+    "supportsHighlight": true,
+    "supportsMultiVisualSelection": true
+}

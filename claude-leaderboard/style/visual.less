@@ -1,0 +1,266 @@
+// AdventureWorks-style Top Salespeople leaderboard — ported from the
+// Claude Design styles.css leader-* classes plus surrounding card styles.
+
+@bg-0:            #F6F7FB;
+@surface:         #FFFFFF;
+@surface-2:       #F8F9FC;
+@hairline:        #ECEEF3;
+@hairline-strong: #D7DBE4;
+
+@ink-1: #0E1525;
+@ink-2: #2A3142;
+@ink-3: #5E6677;
+@ink-4: #8A91A1;
+@ink-5: #B5BAC6;
+
+@accent: #6366F1;
+@pos:    #0E9F6E;
+@neg:    #DC2D4A;
+
+@r-md: 14px;
+
+.leader-host {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    font-family: 'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 13px;
+    color: @ink-1;
+    -webkit-font-smoothing: antialiased;
+    letter-spacing: -0.005em;
+    background: transparent;
+    padding: 6px;
+    box-sizing: border-box;
+}
+
+.leader-empty {
+    color: @ink-4;
+    font-size: 12px;
+    text-align: center;
+    padding: 24px 16px;
+}
+
+.leader-card {
+    width: 100%;
+    height: 100%;
+    background: @surface;
+    border: 1px solid @hairline;
+    border-radius: @r-md;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-sizing: border-box;
+    transition: border-color .15s ease, box-shadow .15s ease;
+
+    &:hover {
+        border-color: @hairline-strong;
+        box-shadow:
+            0 1px 3px rgba(15,23,42,.04),
+            0 4px 12px rgba(15,23,42,.04);
+    }
+}
+
+.leader-head {
+    padding: 14px 16px 10px;
+    flex-shrink: 0;
+}
+
+.leader-title {
+    font-size: 13px;
+    font-weight: 600;
+    margin: 0;
+    letter-spacing: -0.005em;
+    color: @ink-1;
+}
+
+.leader-sub {
+    font-size: 11px;
+    color: @ink-4;
+    margin: 2px 0 0;
+}
+
+.leader-table {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+}
+
+.leader-tr {
+    display: grid;
+    align-items: center;
+    padding: 8px 16px;
+    border-top: 1px solid @hairline;
+    font-size: 12px;
+    gap: 12px;
+    box-sizing: border-box;
+    transition: opacity .12s ease, background-color .12s ease;
+
+    &:hover:not(.leader-th) {
+        background: @surface-2;
+    }
+
+    &.leader-row-clickable {
+        cursor: pointer;
+    }
+
+    &.dimmed {
+        opacity: 0.35;
+    }
+
+    &.selected {
+        background: lighten(@accent, 38%);
+    }
+
+    &.selected:hover {
+        background: lighten(@accent, 36%);
+    }
+}
+
+.leader-th {
+    background: @surface-2;
+    font-size: 10px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: @ink-4;
+    font-weight: 600;
+    padding: 7px 16px;
+
+    > span {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+}
+
+.leader-body {
+    overflow-y: auto;
+    overflow-x: hidden;
+    flex: 1;
+    min-height: 0;
+
+    &::-webkit-scrollbar { width: 8px; }
+    &::-webkit-scrollbar-track { background: transparent; }
+    &::-webkit-scrollbar-thumb {
+        background: @hairline-strong;
+        border-radius: 4px;
+        border: 2px solid @surface;
+    }
+    &::-webkit-scrollbar-thumb:hover { background: @ink-5; }
+}
+
+.leader-rank {
+    width: 20px;
+    height: 20px;
+    border-radius: 5px;
+    display: grid;
+    place-items: center;
+    font-size: 10.5px;
+    font-weight: 700;
+    background: @surface-2;
+    color: @ink-3;
+    font-variant-numeric: tabular-nums;
+
+    &.top1 { background: #FEF3E0; color: #B45309; }
+    &.top2 { background: #ECEEF3; color: @ink-2; }
+    &.top3 { background: #FDE7DC; color: #9A3412; }
+}
+
+.leader-person {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+}
+
+.leader-avatar {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 10px;
+    font-weight: 600;
+    color: white;
+    flex-shrink: 0;
+    letter-spacing: 0.02em;
+}
+
+.leader-meta {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.leader-name {
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.15;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.leader-territory {
+    font-size: 10.5px;
+    color: @ink-4;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.leader-num {
+    font-size: 11.5px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: @ink-1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.leader-target {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+}
+
+.leader-target-bar {
+    height: 4px;
+    border-radius: 999px;
+    background: @hairline;
+    overflow: hidden;
+
+    > span {
+        display: block;
+        height: 100%;
+        border-radius: 999px;
+        transition: width .35s cubic-bezier(.2,.7,.2,1);
+    }
+}
+
+.leader-target-num {
+    font-size: 10.5px;
+    color: @ink-4;
+    font-variant-numeric: tabular-nums;
+}
+
+.leader-trend {
+    text-align: right;
+    font-size: 11.5px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    justify-content: flex-end;
+
+    &.pos { color: @pos; }
+    &.neg { color: @neg; }
+}
+
+.leader-arrow {
+    font-size: 9px;
+    line-height: 1;
+}

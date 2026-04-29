@@ -1,0 +1,120 @@
+{
+    "dataRoles": [
+        {
+            "displayName": "Value",
+            "name": "value",
+            "kind": "Measure",
+            "description": "The headline metric shown on the card (e.g. Total Sales)."
+        },
+        {
+            "displayName": "Previous Value",
+            "name": "previousValue",
+            "kind": "Measure",
+            "description": "Previous-period value used to compute the delta % when Delta % is not supplied."
+        },
+        {
+            "displayName": "Delta %",
+            "name": "deltaPct",
+            "kind": "Measure",
+            "description": "Optional pre-computed delta as a percentage (e.g. 12.4 = +12.4%, or 0.124 if formatted as percent)."
+        },
+        {
+            "displayName": "Trend Axis",
+            "name": "trendAxis",
+            "kind": "Grouping",
+            "description": "Date or category column that becomes the X-axis of the sparkline."
+        },
+        {
+            "displayName": "Trend Value",
+            "name": "trendValue",
+            "kind": "Measure",
+            "description": "Numeric measure plotted on the sparkline by Trend Axis."
+        }
+    ],
+    "objects": {
+        "card": {
+            "displayName": "Card",
+            "properties": {
+                "label": {
+                    "displayName": "Label override",
+                    "description": "Override the card label. Leaves the Value field's display name when blank.",
+                    "type": { "text": true }
+                },
+                "icon": {
+                    "displayName": "Icon",
+                    "type": {
+                        "enumeration": [
+                            { "displayName": "Trending up", "value": "trending" },
+                            { "displayName": "Layers (cost)", "value": "layers" },
+                            { "displayName": "Sparkle (profit)", "value": "sparkle" },
+                            { "displayName": "Gauge (margin)", "value": "gauge" },
+                            { "displayName": "Cart (orders)", "value": "cart" },
+                            { "displayName": "Receipt (AOV)", "value": "receipt" }
+                        ]
+                    }
+                },
+                "accent": {
+                    "displayName": "Accent colour",
+                    "type": { "fill": { "solid": { "color": true } } }
+                },
+                "invertDelta": {
+                    "displayName": "Invert delta colours",
+                    "description": "When on, a negative delta is shown in green (good) and positive in red (bad). Use for cost-style metrics where lower is better.",
+                    "type": { "bool": true }
+                },
+                "showSparkline": {
+                    "displayName": "Show sparkline",
+                    "type": { "bool": true }
+                },
+                "smoothLine": {
+                    "displayName": "Smooth line",
+                    "description": "Apply curve interpolation and downsample dense series for a smoother sparkline.",
+                    "type": { "bool": true }
+                },
+                "aggregation": {
+                    "displayName": "Headline aggregation",
+                    "description": "How to roll up the per-row values into the big number. Use Average for ratio measures like AOV or Margin% when a Trend Axis is bound.",
+                    "type": {
+                        "enumeration": [
+                            { "displayName": "Auto (subtotal, then sum)", "value": "auto" },
+                            { "displayName": "Sum", "value": "sum" },
+                            { "displayName": "Average", "value": "avg" },
+                            { "displayName": "Last", "value": "last" },
+                            { "displayName": "First", "value": "first" },
+                            { "displayName": "Min", "value": "min" },
+                            { "displayName": "Max", "value": "max" }
+                        ]
+                    }
+                }
+            }
+        }
+    },
+    "dataViewMappings": [
+        {
+            "conditions": [
+                {
+                    "value": { "max": 1 },
+                    "previousValue": { "max": 1 },
+                    "deltaPct": { "max": 1 },
+                    "trendAxis": { "max": 1 },
+                    "trendValue": { "max": 1 }
+                }
+            ],
+            "categorical": {
+                "categories": {
+                    "for": { "in": "trendAxis" },
+                    "dataReductionAlgorithm": { "top": { "count": 1000 } }
+                },
+                "values": {
+                    "select": [
+                        { "bind": { "to": "value" } },
+                        { "bind": { "to": "previousValue" } },
+                        { "bind": { "to": "deltaPct" } },
+                        { "bind": { "to": "trendValue" } }
+                    ]
+                }
+            }
+        }
+    ],
+    "privileges": []
+}

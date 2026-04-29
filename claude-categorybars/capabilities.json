@@ -1,0 +1,75 @@
+{
+    "dataRoles": [
+        {
+            "displayName": "Category",
+            "name": "category",
+            "kind": "Grouping",
+            "description": "The category dim column. Each unique value becomes one bar."
+        },
+        {
+            "displayName": "Sales",
+            "name": "sales",
+            "kind": "Measure",
+            "description": "Sales measure. Default mode if bound."
+        },
+        {
+            "displayName": "Profit",
+            "name": "profit",
+            "kind": "Measure",
+            "description": "Profit measure."
+        },
+        {
+            "displayName": "Units",
+            "name": "units",
+            "kind": "Measure",
+            "description": "Units measure."
+        }
+    ],
+    "objects": {
+        "card": {
+            "displayName": "Card",
+            "properties": {
+                "title": {
+                    "displayName": "Title",
+                    "type": { "text": true }
+                },
+                "subtitle": {
+                    "displayName": "Subtitle",
+                    "type": { "text": true }
+                },
+                "showSubtitle": {
+                    "displayName": "Show subtitle",
+                    "type": { "bool": true }
+                }
+            }
+        }
+    },
+    "dataViewMappings": [
+        {
+            "conditions": [
+                {
+                    "category": { "max": 1 },
+                    "sales":    { "max": 1 },
+                    "profit":   { "max": 1 },
+                    "units":    { "max": 1 }
+                }
+            ],
+            "table": {
+                "rows": {
+                    "select": [
+                        { "for": { "in": "category" } },
+                        { "bind": { "to": "sales" } },
+                        { "bind": { "to": "profit" } },
+                        { "bind": { "to": "units" } }
+                    ],
+                    "dataReductionAlgorithm": {
+                        "top": { "count": 1000 }
+                    }
+                }
+            }
+        }
+    ],
+    "privileges": [],
+    "supportsHighlight": true,
+    "supportsMultiVisualSelection": true
+}

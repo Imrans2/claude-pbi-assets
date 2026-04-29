@@ -1,0 +1,102 @@
+{
+    "dataRoles": [
+        {
+            "displayName": "Region",
+            "name": "region",
+            "kind": "Grouping",
+            "description": "The country/region column from your dimension table. Drives the row label, bold name, and badge."
+        },
+        {
+            "displayName": "Sub-region",
+            "name": "subRegion",
+            "kind": "Grouping",
+            "description": "Optional second-line text under the region (e.g. Territory). Leave blank to hide."
+        },
+        {
+            "displayName": "Bar Values",
+            "name": "barValues",
+            "kind": "Measure",
+            "description": "1-4 measures rendered as columns with horizontal bars. Column header = measure name. Format auto-detected ($, %, number)."
+        },
+        {
+            "displayName": "Trailing Metric",
+            "name": "trailingMetric",
+            "kind": "Measure",
+            "description": "Optional right-aligned delta column. Coloured green if ≥0, red if <0."
+        }
+    ],
+    "objects": {
+        "card": {
+            "displayName": "Card",
+            "properties": {
+                "title": {
+                    "displayName": "Title",
+                    "type": { "text": true }
+                },
+                "subtitle": {
+                    "displayName": "Subtitle override",
+                    "description": "Override the auto-generated subtitle. Leave blank to use the bar measure names.",
+                    "type": { "text": true }
+                },
+                "showSubtitle": {
+                    "displayName": "Show subtitle",
+                    "type": { "bool": true }
+                },
+                "rowCap": {
+                    "displayName": "Max rows",
+                    "description": "Cap rows shown before vertical scroll kicks in.",
+                    "type": { "numeric": true }
+                }
+            }
+        },
+        "bars": {
+            "displayName": "Bars",
+            "properties": {
+                "color1": {
+                    "displayName": "Bar 1 colour",
+                    "type": { "fill": { "solid": { "color": true } } }
+                },
+                "color2": {
+                    "displayName": "Bar 2 colour",
+                    "type": { "fill": { "solid": { "color": true } } }
+                },
+                "color3": {
+                    "displayName": "Bar 3 colour",
+                    "type": { "fill": { "solid": { "color": true } } }
+                },
+                "color4": {
+                    "displayName": "Bar 4 colour",
+                    "type": { "fill": { "solid": { "color": true } } }
+                }
+            }
+        }
+    },
+    "dataViewMappings": [
+        {
+            "conditions": [
+                {
+                    "region": { "max": 1 },
+                    "subRegion": { "max": 1 },
+                    "barValues": { "min": 1, "max": 4 },
+                    "trailingMetric": { "max": 1 }
+                }
+            ],
+            "table": {
+                "rows": {
+                    "select": [
+                        { "for": { "in": "region" } },
+                        { "for": { "in": "subRegion" } },
+                        { "for": { "in": "barValues" } },
+                        { "bind": { "to": "trailingMetric" } }
+                    ],
+                    "dataReductionAlgorithm": {
+                        "top": { "count": 1000 }
+                    }
+                }
+            }
+        }
+    ],
+    "privileges": [],
+    "supportsHighlight": true,
+    "supportsMultiVisualSelection": true
+}

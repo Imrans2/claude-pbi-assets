@@ -1,0 +1,26 @@
+{
+    "visual": {
+        "name": "awRegionTableVisual",
+        "displayName": "AW Region Table",
+        "guid": "awRegionTableVisualC9F2A4B6E8D14B3F8E72C914D7A5F3B2A",
+        "visualClassName": "Visual",
+        "version": "1.0.1.0",
+        "description": "Regional Performance table — region badge, dynamic bar columns, and trailing delta. Designed in Claude Design.",
+        "supportUrl": "https://example.com",
+        "gitHubUrl": "https://github.com/example/aw-region-table-visual"
+    },
+    "apiVersion": "5.11.0",
+    "author": {
+        "name": "Custom Visual Developer",
+        "email": "developer@example.com"
+    },
+    "assets": {
+        "icon": "assets/icon.png"
+    },
+    "externalJS": null,
+    "style": "style/visual.less",
+    "capabilities": "capabilities.json",
+    "dependencies": null,
+    "stringResources": [],
+    "version": "1.0.1.0"
+}

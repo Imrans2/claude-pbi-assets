@@ -1,0 +1,26 @@
+{
+    "visual": {
+        "name": "awProductCategoriesVisual",
+        "displayName": "AW Product Categories",
+        "guid": "awProductCategoriesA9F2D4B6E7C18432F8A91B5D3E72C814F",
+        "visualClassName": "Visual",
+        "version": "1.0.0.0",
+        "description": "Bar chart with Sales/Profit/Units toggle, indigo-gradient bars, and cross-filtering. Designed in Claude Design.",
+        "supportUrl": "https://example.com",
+        "gitHubUrl": "https://github.com/example/aw-product-categories-visual"
+    },
+    "apiVersion": "5.11.0",
+    "author": {
+        "name": "Custom Visual Developer",
+        "email": "developer@example.com"
+    },
+    "assets": {
+        "icon": "assets/icon.png"
+    },
+    "externalJS": null,
+    "style": "style/visual.less",
+    "capabilities": "capabilities.json",
+    "dependencies": null,
+    "stringResources": [],
+    "version": "1.0.0.0"
+}

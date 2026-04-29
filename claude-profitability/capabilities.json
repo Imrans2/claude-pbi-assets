@@ -1,0 +1,82 @@
+{
+    "dataRoles": [
+        {
+            "displayName": "Rows",
+            "name": "rows",
+            "kind": "Grouping",
+            "description": "The dimension that becomes table rows (e.g. Region)."
+        },
+        {
+            "displayName": "Columns",
+            "name": "columns",
+            "kind": "Grouping",
+            "description": "The dimension that becomes table columns (e.g. Product Category)."
+        },
+        {
+            "displayName": "Values",
+            "name": "values",
+            "kind": "Measure",
+            "description": "The numeric measure rendered in each cell (e.g. Gross Margin %)."
+        }
+    ],
+    "objects": {
+        "card": {
+            "displayName": "Card",
+            "properties": {
+                "title": {
+                    "displayName": "Title",
+                    "type": { "text": true }
+                },
+                "subtitle": {
+                    "displayName": "Subtitle",
+                    "type": { "text": true }
+                },
+                "showSubtitle": {
+                    "displayName": "Show subtitle",
+                    "type": { "bool": true }
+                },
+                "showAvg": {
+                    "displayName": "Show average column",
+                    "description": "Append a row-average column on the right.",
+                    "type": { "bool": true }
+                }
+            }
+        },
+        "heat": {
+            "displayName": "Heat scale",
+            "properties": {
+                "color": {
+                    "displayName": "High-end colour",
+                    "description": "The colour used at the top of the scale. Lower values are the same hue with reduced opacity.",
+                    "type": { "fill": { "solid": { "color": true } } }
+                }
+            }
+        }
+    },
+    "dataViewMappings": [
+        {
+            "conditions": [
+                {
+                    "rows":    { "max": 1 },
+                    "columns": { "max": 1 },
+                    "values":  { "min": 1, "max": 1 }
+                }
+            ],
+            "matrix": {
+                "rows": {
+                    "for": { "in": "rows" },
+                    "dataReductionAlgorithm": { "window": { "count": 100 } }
+                },
+                "columns": {
+                    "for": { "in": "columns" }
+                },
+                "values": {
+                    "for": { "in": "values" }
+                }
+            }
+        }
+    ],
+    "privileges": [],
+    "supportsHighlight": true,
+    "supportsMultiVisualSelection": true
+}

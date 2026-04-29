@@ -1,0 +1,26 @@
+{
+    "visual": {
+        "name": "awProfitabilityMatrixVisual",
+        "displayName": "AW Profitability Matrix",
+        "guid": "awProfitabilityMatrixD8B3F9A1C724E62F8351B947A6D3F285C",
+        "visualClassName": "Visual",
+        "version": "1.0.2.0",
+        "description": "Heat-pill matrix of a measure by row dim × column dim, with dynamic colour scale and average column. Designed in Claude Design.",
+        "supportUrl": "https://example.com",
+        "gitHubUrl": "https://github.com/example/aw-profitability-matrix-visual"
+    },
+    "apiVersion": "5.11.0",
+    "author": {
+        "name": "Custom Visual Developer",
+        "email": "developer@example.com"
+    },
+    "assets": {
+        "icon": "assets/icon.png"
+    },
+    "externalJS": null,
+    "style": "style/visual.less",
+    "capabilities": "capabilities.json",
+    "dependencies": null,
+    "stringResources": [],
+    "version": "1.0.2.0"
+}

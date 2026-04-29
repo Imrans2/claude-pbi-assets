@@ -1,0 +1,26 @@
+{
+    "visual": {
+        "name": "awCategoryTrendlinesVisual",
+        "displayName": "AW Category Trendlines",
+        "guid": "awCategoryTrendlinesA8C2D4F6E91B4732F8E3A5B7D612C854F",
+        "visualClassName": "Visual",
+        "version": "1.0.4.0",
+        "description": "Multi-line trend chart with smooth bezier curves, Units/Sales/Profit toggle, and clickable legend. Designed in Claude Design.",
+        "supportUrl": "https://example.com",
+        "gitHubUrl": "https://github.com/example/aw-category-trendlines-visual"
+    },
+    "apiVersion": "5.11.0",
+    "author": {
+        "name": "Custom Visual Developer",
+        "email": "developer@example.com"
+    },
+    "assets": {
+        "icon": "assets/icon.png"
+    },
+    "externalJS": null,
+    "style": "style/visual.less",
+    "capabilities": "capabilities.json",
+    "dependencies": null,
+    "stringResources": [],
+    "version": "1.0.4.0"
+}

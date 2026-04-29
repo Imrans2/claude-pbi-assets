@@ -1,0 +1,84 @@
+{
+    "dataRoles": [
+        {
+            "displayName": "Axis",
+            "name": "axis",
+            "kind": "Grouping",
+            "description": "X-axis grouping. Bind one column for a flat axis, or multiple (e.g. Year > Month) for a hierarchy. Each leaf in the hierarchy becomes one X point."
+        },
+        {
+            "displayName": "Series",
+            "name": "series",
+            "kind": "Grouping",
+            "description": "The category dim. Each unique value becomes one line on the chart."
+        },
+        {
+            "displayName": "Units",
+            "name": "units",
+            "kind": "Measure",
+            "description": "Default toggle position. Bind to make the Units mode available."
+        },
+        {
+            "displayName": "Sales",
+            "name": "sales",
+            "kind": "Measure"
+        },
+        {
+            "displayName": "Profit",
+            "name": "profit",
+            "kind": "Measure"
+        }
+    ],
+    "objects": {
+        "card": {
+            "displayName": "Card",
+            "properties": {
+                "title": {
+                    "displayName": "Title",
+                    "type": { "text": true }
+                },
+                "subtitle": {
+                    "displayName": "Subtitle",
+                    "type": { "text": true }
+                },
+                "showSubtitle": {
+                    "displayName": "Show subtitle",
+                    "type": { "bool": true }
+                }
+            }
+        }
+    },
+    "dataViewMappings": [
+        {
+            "conditions": [
+                {
+                    "axis":   { "max": 4 },
+                    "series": { "max": 1 },
+                    "units":  { "max": 1 },
+                    "sales":  { "max": 1 },
+                    "profit": { "max": 1 }
+                }
+            ],
+            "matrix": {
+                "rows": {
+                    "for": { "in": "axis" },
+                    "dataReductionAlgorithm": { "window": { "count": 500 } }
+                },
+                "columns": {
+                    "for": { "in": "series" },
+                    "dataReductionAlgorithm": { "top": { "count": 100 } }
+                },
+                "values": {
+                    "select": [
+                        { "bind": { "to": "units" } },
+                        { "bind": { "to": "sales" } },
+                        { "bind": { "to": "profit" } }
+                    ]
+                }
+            }
+        }
+    ],
+    "privileges": [],
+    "supportsHighlight": true,
+    "supportsMultiVisualSelection": true
+}

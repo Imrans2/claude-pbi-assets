@@ -1,0 +1,167 @@
+// AdventureWorks-style KPI card — ported from the Claude Design CSS.
+// Colours and metrics follow styles.css from the design source 1:1.
+
+@bg-0:            #F6F7FB;
+@surface:         #FFFFFF;
+@surface-2:       #F8F9FC;
+@hairline:        #ECEEF3;
+@hairline-strong: #D7DBE4;
+
+@ink-1: #0E1525;
+@ink-3: #5E6677;
+@ink-4: #8A91A1;
+
+@accent-default: #6366F1;
+@pos:    #0E9F6E;
+@pos-bg: #E6F6EF;
+@neg:    #DC2D4A;
+@neg-bg: #FCE9EC;
+
+@r-md: 14px;
+
+.kpi-host {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    font-family: 'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 13px;
+    color: @ink-1;
+    -webkit-font-smoothing: antialiased;
+    letter-spacing: -0.005em;
+    background: transparent;
+    padding: 6px;
+    box-sizing: border-box;
+}
+
+.kpi-empty {
+    color: @ink-4;
+    font-size: 12px;
+    text-align: center;
+    padding: 16px;
+}
+
+.kpi-card {
+    --accent: @accent-default;
+    --accent-soft: #EEF0FE;
+
+    position: relative;
+    width: 100%;
+    height: 100%;
+    padding: 12px 14px 0;
+    border-radius: @r-md;
+    background: @surface;
+    border: 1px solid @hairline;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-sizing: border-box;
+    transition: border-color .15s ease, box-shadow .15s ease;
+
+    &:hover {
+        border-color: @hairline-strong;
+        box-shadow:
+            0 1px 3px rgba(15,23,42,.04),
+            0 4px 12px rgba(15,23,42,.04);
+    }
+}
+
+.kpi-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 6px;
+}
+
+.kpi-label {
+    font-size: 11px;
+    color: @ink-4;
+    font-weight: 500;
+    letter-spacing: -0.005em;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 70%;
+}
+
+.kpi-badge {
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+    display: grid;
+    place-items: center;
+    color: @ink-3;
+    background: @surface-2;
+    flex-shrink: 0;
+
+    &.accent {
+        color: var(--accent);
+        background: var(--accent-soft);
+    }
+
+    svg {
+        display: block;
+    }
+}
+
+.kpi-value {
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    font-variant-numeric: tabular-nums;
+    color: @ink-1;
+    line-height: 1.05;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.kpi-row {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin-top: 4px;
+}
+
+.kpi-delta {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 1px 6px 1px 4px;
+    border-radius: 5px;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.4;
+
+    svg {
+        display: block;
+    }
+
+    &.pos {
+        color: @pos;
+        background: @pos-bg;
+    }
+
+    &.neg {
+        color: @neg;
+        background: @neg-bg;
+    }
+}
+
+.kpi-vs {
+    font-size: 10.5px;
+    color: @ink-4;
+}
+
+.kpi-spark {
+    height: 32px;
+    margin: 6px -14px -1px;
+    margin-top: auto;
+    flex-shrink: 0;
+
+    svg {
+        width: 100%;
+        height: 100%;
+        display: block;
+    }
+}
